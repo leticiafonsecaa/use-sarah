@@ -1,5 +1,5 @@
 const produtoModel = require('../models/produtoModel');
-const { ErroDeValidacao } = require('../utils/erros');
+const { ErroDeValidacao, ErroNaoEncontrado } = require('../utils/erros');
 
 const CATEGORIAS = ['signature', 'essence'];
 const LIMITE_VITRINE = 8;
@@ -19,8 +19,8 @@ function converterPrecoParaCentavos(valor) {
   return Math.round(numero * 100);
 }
 
-// Aplica as regras de negócio e cadastra o produto
-function cadastrar(dados) {
+// Regras que valem tanto para cadastrar quanto para editar
+function validarDados(dados) {
   const nome = String(dados.nome ?? '').trim();
   if (nome.length < 2 || nome.length > 100) {
     throw new ErroDeValidacao('O nome deve ter entre 2 e 100 caracteres.');
@@ -37,14 +37,48 @@ function cadastrar(dados) {
 
   const precoCentavos = converterPrecoParaCentavos(dados.preco);
 
+  return { nome, descricao, categoria: dados.categoria, precoCentavos };
+}
+
+// Confere se o id é um número válido e se o produto existe
+function garantirProdutoExistente(id) {
+  const idNumero = Number(id);
+  if (!Number.isInteger(idNumero) || idNumero <= 0) {
+    throw new ErroDeValidacao('Produto inválido.');
+  }
+  if (!produtoModel.buscarPorId(idNumero)) {
+    throw new ErroNaoEncontrado('Produto não encontrado.');
+  }
+  return idNumero;
+}
+
+function cadastrar(dados) {
+  const validados = validarDados(dados);
+
   return produtoModel.criar({
-    nome,
-    descricao,
-    precoCentavos,
-    categoria: dados.categoria,
+    ...validados,
     imagem: dados.imagem ?? null,
     visivel: dados.visivel === false ? 0 : 1,
   });
+}
+
+function editar(id, dados) {
+  const idNumero = garantirProdutoExistente(id);
+  const validados = validarDados(dados);
+  produtoModel.atualizar(idNumero, validados);
+}
+
+function alterarVisibilidade(id, visivel) {
+  const idNumero = garantirProdutoExistente(id);
+  if (typeof visivel !== 'boolean') {
+    throw new ErroDeValidacao('Valor de visibilidade inválido.');
+  }
+  produtoModel.atualizarVisibilidade(idNumero, visivel ? 1 : 0);
+}
+
+function excluir(id) {
+  const idNumero = garantirProdutoExistente(id);
+  produtoModel.excluir(idNumero);
 }
 
 // Produtos que aparecem na página inicial
@@ -52,4 +86,18 @@ function listarVitrine() {
   return produtoModel.listarVisiveis(LIMITE_VITRINE);
 }
 
-module.exports = { cadastrar, listarVitrine };
+// Todos os produtos para o painel (inclui ocultos)
+function listarTodos() {
+  return produtoModel
+    .listarTodos()
+    .map((produto) => ({ ...produto, visivel: Boolean(produto.visivel) }));
+}
+
+module.exports = {
+  cadastrar,
+  editar,
+  alterarVisibilidade,
+  excluir,
+  listarVitrine,
+  listarTodos,
+};

@@ -1,4 +1,4 @@
-// Erro usado quando o dado enviado não respeita uma regra de negócio
+// Dado enviado não respeita uma regra de negócio
 class ErroDeValidacao extends Error {
   constructor(mensagem) {
     super(mensagem);
@@ -6,4 +6,20 @@ class ErroDeValidacao extends Error {
   }
 }
 
-module.exports = { ErroDeValidacao };
+// Algo procurado não existe (ex.: produto com id inexistente)
+class ErroNaoEncontrado extends Error {
+  constructor(mensagem) {
+    super(mensagem);
+    this.name = 'ErroNaoEncontrado';
+  }
+}
+
+// Login incorreto
+class ErroDeAutenticacao extends Error {
+  constructor(mensagem) {
+    super(mensagem);
+    this.name = 'ErroDeAutenticacao';
+  }
+}
+
+module.exports = { ErroDeValidacao, ErroNaoEncontrado, ErroDeAutenticacao };

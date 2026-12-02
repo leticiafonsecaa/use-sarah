@@ -1,0 +1,226 @@
+/* ==========================================================
+   ESTILOS DO PAINEL ADMINISTRATIVO
+   ========================================================== */
+
+/* ---------- Campos de formulário ---------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.campo label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--caramelo);
+  background: #fff;
+  color: var(--marrom-escuro);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--dourado);
+  outline-offset: 1px;
+}
+
+/* ---------- Botões ---------- */
+
+.admin-botao {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--marrom-escuro);
+  background: var(--marrom-escuro);
+  color: var(--bege);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-botao:hover {
+  background: var(--dourado-escuro);
+  border-color: var(--dourado-escuro);
+  color: #fff;
+}
+
+.admin-botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-botao--secundario {
+  background: transparent;
+  color: var(--marrom-escuro);
+}
+
+.admin-botao--perigo {
+  background: transparent;
+  border-color: #8b2e2e;
+  color: #8b2e2e;
+}
+
+.admin-botao--perigo:hover {
+  background: #8b2e2e;
+  border-color: #8b2e2e;
+  color: #fff;
+}
+
+.admin-botao--pequeno {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.admin-botao--cheio {
+  width: 100%;
+}
+
+/* ---------- Mensagens ---------- */
+
+.admin-mensagem {
+  min-height: 1.4rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: #2f6b3a;
+}
+
+.admin-mensagem--erro {
+  color: #8b2e2e;
+}
+
+.admin-aviso {
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--caramelo);
+}
+
+/* ---------- Tela de login ---------- */
+
+body.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 30%, #3d2616, var(--marrom-escuro) 70%);
+}
+
+.admin-login__caixa {
+  width: min(100%, 400px);
+  padding: 2.5rem 2rem;
+  background: var(--creme);
+  border-top: 3px solid var(--dourado);
+  text-align: center;
+}
+
+.admin-login__marca {
+  font-size: 2.6rem;
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+}
+
+.admin-login__sub {
+  margin-bottom: 2rem;
+  color: var(--caramelo);
+}
+
+/* ---------- Painel ---------- */
+
+.admin-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--marrom-escuro);
+  color: var(--dourado);
+}
+
+.admin-topo__marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  letter-spacing: 0.35em;
+}
+
+.admin-topo__acoes {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.admin-topo .admin-botao--secundario {
+  color: var(--bege);
+  border-color: var(--bege);
+}
+
+.admin-conteudo {
+  width: min(100% - 2rem, 1000px);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-cartao {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid rgba(43, 26, 16, 0.12);
+}
+
+.admin-cartao h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+}
+
+.admin-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* ---------- Tabela de produtos ---------- */
+
+.admin-tabela-area {
+  overflow-x: auto;
+}
+
+.admin-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-tabela th,
+.admin-tabela td {
+  text-align: left;
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid rgba(43, 26, 16, 0.12);
+  vertical-align: middle;
+}
+
+.admin-tabela th {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.admin-tabela__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.admin-tabela__vazio {
+  color: var(--caramelo);
+}

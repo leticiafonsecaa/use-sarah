@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Sarah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-painel">
+
+  <header class="admin-topo">
+    <span class="admin-topo__marca">SARAH <small class="rotulo">Painel</small></span>
+    <div class="admin-topo__acoes">
+      <a href="/" target="_blank" rel="noopener" class="rotulo">Ver site</a>
+      <button id="botao-sair" class="admin-botao admin-botao--secundario admin-botao--pequeno" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-conteudo">
+
+    <section class="admin-cartao">
+      <h2 id="titulo-form">Novo produto</h2>
+
+      <form id="form-produto" novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" maxlength="100" required>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" required>
+            <option value="signature">Signature (semijoias)</option>
+            <option value="essence">Essence (bijuterias)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="preco">Preço (R$)</label>
+          <input id="preco" type="text" inputmode="decimal" placeholder="89,90" required>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição (opcional)</label>
+          <textarea id="descricao" rows="3" maxlength="500"></textarea>
+        </div>
+
+        <p class="admin-aviso">As fotos dos produtos serão adicionadas na próxima fase.</p>
+
+        <p id="mensagem" class="admin-mensagem" role="status"></p>
+
+        <div class="admin-acoes">
+          <button type="submit" id="botao-salvar" class="admin-botao">Salvar produto</button>
+          <button type="button" id="botao-cancelar" class="admin-botao admin-botao--secundario" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-cartao">
+      <h2>Produtos cadastrados</h2>
+      <div class="admin-tabela-area">
+        <table class="admin-tabela">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-produtos"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/admin/painel.js" defer></script>
+</body>
+</html>

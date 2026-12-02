@@ -9,7 +9,7 @@ fs.mkdirSync(pastaBanco, { recursive: true });
 // Abre (ou cria) o arquivo do banco
 const db = new Database(path.join(pastaBanco, 'sarah.db'));
 
-// Cria a tabela de produtos se ela ainda não existir
+// Tabela de produtos
 db.exec(`
   CREATE TABLE IF NOT EXISTS produtos (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,6 +20,16 @@ db.exec(`
     imagem         TEXT,
     visivel        INTEGER NOT NULL DEFAULT 1,
     criado_em      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )
+`);
+
+// Tabela de usuários (a administradora)
+db.exec(`
+  CREATE TABLE IF NOT EXISTS usuarios (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    email      TEXT    NOT NULL UNIQUE,
+    senha_hash TEXT    NOT NULL,
+    criado_em  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
   )
 `);
 
